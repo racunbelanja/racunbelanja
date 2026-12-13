@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Racun Belanja Link</title>
+    <meta name="description" content="Kumpulan link produk Shopee Racun Belanja per kategori: fashion, kecantikan, parfum, tas, aksesoris, rumah, dan khusus Natal." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #f2edfd;
+        --bg-soft: #e9e1fb;
+        --surface: #ffffff;
+        --surface-hover: #faf7ff;
+        --ink: #251338;
+        --muted: #6f6390;
+        --line: #ddd2f3;
+        --accent: #e8436f;
+        --accent-deep: #c92a56;
+        --accent-soft: #ffe3ec;
+        --chip-bg: #ffffff;
+        --chip-active-bg: #251338;
+        --chip-active-ink: #ffffff;
+        --shadow: 0 1px 2px rgba(37, 19, 56, .06), 0 8px 24px -12px rgba(37, 19, 56, .18);
+        --toolbar-bg: rgba(242, 237, 253, .92);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #150b26;
+          --bg-soft: #1e1136;
+          --surface: #221538;
+          --surface-hover: #2a1a45;
+          --ink: #f4efff;
+          --muted: #b3a6cc;
+          --line: #3a2560;
+          --accent: #ff6b93;
+          --accent-deep: #ff8fab;
+          --accent-soft: #3d1a30;
+          --chip-bg: #221538;
+          --chip-active-bg: #f4efff;
+          --chip-active-ink: #251338;
+          --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .5);
+          --toolbar-bg: rgba(21, 11, 38, .92);
+          color-scheme: dark;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      a { color: inherit; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+      .wrap { max-width: 600px; margin: 0 auto; padding: 0 16px; }
+
+      /* ---------- Header ---------- */
+      header { padding: 34px 0 6px; text-align: center; }
+      .kicker {
+        display: inline-block;
+        font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+        background: var(--accent-soft); color: var(--accent-deep);
+        padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
+      }
+      h1 { font-size: 2.35rem; line-height: 1.08; font-weight: 800; margin: 0 0 10px; letter-spacing: -.01em; }
+      h1 .hl {
+        background-image: linear-gradient(transparent 62%, #ffd23f 62%, #ffd23f 94%, transparent 94%);
+        padding: 0 2px;
+      }
+      @media (prefers-color-scheme: dark) {
+        h1 .hl { background-image: linear-gradient(transparent 62%, #8a6d1d 62%, #8a6d1d 94%, transparent 94%); }
+      }
+      .bio { color: var(--muted); font-size: 1rem; margin: 0 auto 16px; max-width: 42ch; }
+      .stats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 6px; }
+      .stat {
+        font-size: .82rem; font-weight: 600; color: var(--muted);
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 999px; padding: 6px 12px;
+      }
+      .stat b { color: var(--ink); font-weight: 800; }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--toolbar-bg);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        padding: 14px 0 10px; margin-top: 14px;
+      }
+      .search { position: relative; }
+      .search svg {
+        position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+        width: 18px; height: 18px; color: var(--muted); pointer-events: none;
+      }
+      .search input {
+        width: 100%; min-height: 48px;
+        font: inherit; font-size: 1rem;
+        padding: 12px 44px 12px 42px;
+        border-radius: 14px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink);
+        box-shadow: var(--shadow);
+      }
+      .search input::placeholder { color: var(--muted); }
+      .search input:focus { outline: none; border-color: var(--accent); }
+      .clear-btn {
+        position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+        width: 36px; height: 36px; min-height: 36px;
+        border: none; border-radius: 10px; cursor: pointer;
+        background: transparent; color: var(--muted);
+        display: none; align-items: center; justify-content: center;
+      }
+      .clear-btn.show { display: flex; }
+      .clear-btn svg { width: 16px; height: 16px; position: static; transform: none; color: inherit; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .chip {
+        font: inherit; font-size: .85rem; font-weight: 700;
+        min-height: 38px; padding: 8px 14px;
+        border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--chip-bg); color: var(--ink); cursor: pointer;
+        display: inline-flex; align-items: center; gap: 7px;
+      }
+      .chip .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+      .chip .cnt { font-size: .75rem; font-weight: 600; color: var(--muted); }
+      .chip[aria-pressed="true"] { background: var(--chip-active-bg); color: var(--chip-active-ink); border-color: var(--chip-active-bg); }
+      .chip[aria-pressed="true"] .cnt { color: inherit; opacity: .7; }
+      @media (hover: hover) { .chip:hover { border-color: var(--accent); } }
+
+      .result-line { font-size: .85rem; color: var(--muted); margin: 14px 2px 0; min-height: 1.3em; }
+
+      /* ---------- Sections & items ---------- */
+      main { padding-bottom: 8px; }
+      section { margin-top: 26px; }
+      .sec-head { display: flex; align-items: center; gap: 10px; margin: 0 2px 12px; }
+      .sec-icon {
+        width: 38px; height: 38px; flex: none;
+        border-radius: 12px; display: flex; align-items: center; justify-content: center;
+        color: #fff;
+      }
+      .sec-icon svg { width: 20px; height: 20px; }
+      .sec-head h2 { font-size: 1.12rem; font-weight: 800; margin: 0; }
+      .sec-head .sec-count { font-size: .82rem; color: var(--muted); font-weight: 600; margin-left: auto; }
+
+      .items { display: flex; flex-direction: column; gap: 10px; }
+      .item {
+        display: flex; align-items: stretch; gap: 0;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
+      }
+      .item-link {
+        flex: 1; min-width: 0;
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 6px 12px 14px; text-decoration: none;
+        min-height: 60px;
+      }
+      @media (hover: hover) { .item:hover { background: var(--surface-hover); } }
+      .num {
+        flex: none; width: 34px; height: 34px; border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: .9rem;
+        background: var(--bg-soft); color: var(--ink);
+      }
+      .item-main { flex: 1; min-width: 0; }
+      .item-name { display: block; font-weight: 700; font-size: .98rem; line-height: 1.35; }
+      .item-sub { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; }
+      .go {
+        flex: none; display: flex; align-items: center; gap: 4px;
+        font-size: .8rem; font-weight: 800; color: var(--accent-deep);
+        padding-right: 4px; white-space: nowrap;
+      }
+      .go svg { width: 15px; height: 15px; }
+      .copy-btn {
+        flex: none; width: 46px; min-height: 60px;
+        border: none; border-left: 1px solid var(--line);
+        background: transparent; color: var(--muted); cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .copy-btn svg { width: 18px; height: 18px; }
+      @media (hover: hover) { .copy-btn:hover { color: var(--accent-deep); background: var(--accent-soft); } }
+      .copy-btn.copied { color: #1d9e62; }
+
+      .empty {
+        display: none; text-align: center; padding: 44px 20px;
+        background: var(--surface); border: 1.5px dashed var(--line); border-radius: 16px;
+        margin-top: 26px;
+      }
+      .empty.show { display: block; }
+      .empty p { margin: 0 0 6px; font-weight: 700; }
+      .empty span { color: var(--muted); font-size: .9rem; }
+      .empty button {
+        margin-top: 14px; font: inherit; font-weight: 700; font-size: .9rem;
+        min-height: 42px; padding: 10px 18px; border-radius: 999px;
+        border: none; background: var(--ink); color: var(--bg); cursor: pointer;
+      }
+
+      footer { padding: 34px 0 30px; text-align: center; color: var(--muted); font-size: .85rem; }
+      footer p { margin: 0 0 6px; }
+      footer .foot-note { max-width: 46ch; margin-left: auto; margin-right: auto; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
+        transform: translate(-50%, 16px);
+        background: var(--ink); color: var(--bg);
+        font-size: .88rem; font-weight: 700;
+        padding: 11px 18px; border-radius: 999px;
+        opacity: 0; pointer-events: none; z-index: 50;
+        transition: opacity .2s ease, transform .2s ease;
+        box-shadow: 0 10px 30px -8px rgba(0,0,0,.35);
+        max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      @media (prefers-reduced-motion: reduce) {
+        .toast { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="kicker">Racun belanja tiap hari 🛍️</span>
+        <h1>Racun <span class="hl">Belanja</span></h1>
+        <p class="bio">Link produk ada di sini yaaa 😁 Semua tombol langsung ke Shopee — tinggal klik nomor produk yang disebut di video atau postingan.</p>
+        <div class="stats">
+          <span class="stat"><b>27</b> produk</span>
+          <span class="stat"><b>7</b> kategori</span>
+          <span class="stat">Update <b>13 Des 2026</b></span>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="search" type="search" placeholder="Cari produk… mis. hoodie, kalung, hamper" aria-label="Cari produk" autocomplete="off" />
+          <button class="clear-btn" id="clearSearch" type="button" aria-label="Hapus pencarian">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+        <p class="result-line" id="resultLine" aria-live="polite"></p>
+      </div>
+
+      <main id="catalog"></main>
+
+      <div class="empty" id="emptyState">
+        <p>Produknya nggak ketemu 🙈</p>
+        <span>Coba kata kunci lain, atau lihat semua produk lagi.</span>
+        <br />
+        <button type="button" id="resetFilter">Lihat semua produk</button>
+      </div>
+
+      <footer>
+        <p><strong>Racun Belanja</strong> — link affiliate Shopee</p>
+        <p class="foot-note">Harga, stok, dan ongkir mengikuti halaman Shopee masing-masing produk ya. Nomor di tiap produk sama dengan urutan yang disebut di caption &amp; komentar.</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Link tersalin 📋</div>
+
+    <script>
+      var CATEGORIES = [
+        {
+          id: "fashion", name: "Baju / Fashion", color: "#e8436f",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 5.6 16 3a4 4 0 0 1-8 0L3.6 5.6a1 1 0 0 0-.6 1.3l1 3.6a1 1 0 0 0 1.2.7L7 10.4V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9.6l1.8.8a1 1 0 0 0 1.2-.7l1-3.6a1 1 0 0 0-.6-1.3Z"/></svg>',
+          items: [
+            ["Sandal wedges wanita 5 cm", "https://s.shopee.co.id/6fjZd7q2bK"],
+            ["Jas hujan setelan celana GNA", "https://s.shopee.co.id/30qHHWkjm8"],
+            ["Boxer pria isi 12", "https://s.shopee.co.id/W8wJMlxcG"],
+            ["Sandal pria anti selip", "https://s.shopee.co.id/9fNBQwh1iG"],
+            ["Gamis Zenitha Liza Dress", "https://s.shopee.co.id/LpWKXesDp"],
+            ["Hijab bergo oval XL syar'i", "https://s.shopee.co.id/9V3lFRWGNY"],
+            ["Hoodie BROGUY fleece olive", "https://s.shopee.co.id/9KkL3JVxby"],
+            ["Hoodie zipper beruang PARISDIVARIOUS", "https://s.shopee.co.id/4qHvh5rF35"]
+          ]
+        },
+        {
+          id: "kecantikan", name: "Kecantikan", color: "#8b5cf6",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v5H9z"/><path d="M10 8v3H8a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2V8"/><path d="M9.5 16.5h5"/></svg>',
+          items: [
+            ["Embryolisse Lait Creme Matifiant 75 ml", "https://s.shopee.co.id/5fr2SVtjuu"],
+            ["Lipstik ARTISANPRO Optimiste Rouge", "https://s.shopee.co.id/30qHHhIe4l?exp_info=tt_lj2JeWNk"]
+          ]
+        },
+        {
+          id: "parfum", name: "Parfum", color: "#d97706",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M11 2v3H9a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2V2"/><path d="M7 12h10"/><path d="M17 5l3-2M18 8l3.5-.5" opacity=".7"/></svg>',
+          items: [
+            ["Velixir Parfums Morpheus", "https://s.shopee.co.id/5fr2fA686c"],
+            ["Velixir Parfums Demeter", "https://s.shopee.co.id/8Krnq5EPV4"]
+          ]
+        },
+        {
+          id: "tas", name: "Tas", color: "#0e9594",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M8.5 10.5V6.5a3.5 3.5 0 0 1 7 0v4"/></svg>',
+          items: [
+            ["Backpack ONIXERS SHAGA", "https://s.shopee.co.id/60Tt4ISMyX"],
+            ["Tas selempang wanita Latmap", "https://s.shopee.co.id/6VQ9fHgvlj"],
+            ["Sling bag pria Mr Mads Brighton", "https://s.shopee.co.id/7pvXGRJOS7"],
+            ["Clutch bag Kyler Mr Mads", "https://s.shopee.co.id/2gDR6ystJj"]
+          ]
+        },
+        {
+          id: "aksesoris", name: "Aksesoris", color: "#b8860b",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9l4-6Z"/><path d="M3 9h18"/><path d="M9.5 3 8 9l4 12L16 9l-1.5-6"/></svg>',
+          items: [
+            ["Kalung kupu-kupu Mazzny", "https://s.shopee.co.id/7fc73dbdaB"],
+            ["Gelang ALDER Project Ninetyseven", "https://s.shopee.co.id/qlmv8GSPc"],
+            ["Kalung Orion Project Ninetyseven", "https://s.shopee.co.id/5fr2g5vy7O"],
+            ["Anting JETT Project Ninetyseven", "https://s.shopee.co.id/4LLf5gIjHA"]
+          ]
+        },
+        {
+          id: "rumah", name: "Rumah", color: "#2f9e6e",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+          items: [
+            ["Kain lap microfiber 30x30 cm", "https://s.shopee.co.id/4qHvfX4ADa"],
+            ["Tumbler thermos 900 ml SUS 316", "https://s.shopee.co.id/4Vf5H4QtCi"]
+          ]
+        },
+        {
+          id: "natal", name: "Khusus Natal", color: "#c62f3b",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 7 9h3l-4.5 6H9L5 21h14l-4-6h3.5L14 9h3l-5-7Z"/><path d="M12 21v-3"/></svg>',
+          items: [
+            ["Hamper Natal Melts Wishful", "https://s.shopee.co.id/4qHvhAo3Mo"],
+            ["Hampers mangkok piring keramik Natal", "https://s.shopee.co.id/1CfwKkH3x"],
+            ["Pohon Natal WTHB Outdoor", "https://s.shopee.co.id/6fjZsdW3bK"],
+            ["Sendok set Natal LANASAINT", "https://s.shopee.co.id/60Tt5UBbkl"],
+            ["Mangkok set Natal BOXOFSEASON", "https://s.shopee.co.id/1CfwUkZ8a"]
+          ]
+        }
+      ];
+
+      var arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>';
+      var copySvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      var checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+      var catalogEl = document.getElementById("catalog");
+      var chipsEl = document.getElementById("chips");
+      var searchEl = document.getElementById("search");
+      var clearEl = document.getElementById("clearSearch");
+      var resultLine = document.getElementById("resultLine");
+      var emptyEl = document.getElementById("emptyState");
+      var toastEl = document.getElementById("toast");
+
+      var activeCat = "semua";
+      var query = "";
+      var total = 0;
+      CATEGORIES.forEach(function (c) { total += c.items.length; });
+
+      /* Assign global numbers in catalog order (same order as the Lynk/Kitab Link list). */
+      var n = 0;
+      CATEGORIES.forEach(function (cat) {
+        cat.items = cat.items.map(function (it) {
+          n += 1;
+          return { no: n, name: it[0], url: it[1], cat: cat };
+        });
+      });
+
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderChips() {
+        var html = '<button type="button" class="chip" data-cat="semua" aria-pressed="' + (activeCat === "semua") + '">Semua <span class="cnt">' + total + '</span></button>';
+        CATEGORIES.forEach(function (cat) {
+          html += '<button type="button" class="chip" data-cat="' + cat.id + '" aria-pressed="' + (activeCat === cat.id) + '">' +
+            '<span class="dot" style="background:' + cat.color + '"></span>' + esc(cat.name) +
+            ' <span class="cnt">' + cat.items.length + '</span></button>';
+        });
+        chipsEl.innerHTML = html;
+      }
+
+      function matches(item) {
+        if (activeCat !== "semua" && item.cat.id !== activeCat) return false;
+        if (!query) return true;
+        var hay = (item.name + " " + item.cat.name + " " + item.no).toLowerCase();
+        return hay.indexOf(query) !== -1;
+      }
+
+      function render() {
+        var shown = 0;
+        var html = "";
+        CATEGORIES.forEach(function (cat) {
+          var visible = cat.items.filter(matches);
+          if (!visible.length) return;
+          shown += visible.length;
+          html += '<section aria-label="' + esc(cat.name) + '">' +
+            '<div class="sec-head">' +
+              '<span class="sec-icon" style="background:' + cat.color + '">' + cat.icon + '</span>' +
+              '<h2>' + esc(cat.name) + '</h2>' +
+              '<span class="sec-count">' + visible.length + ' produk</span>' +
+            '</div><div class="items">';
+          visible.forEach(function (item) {
+            html += '<div class="item">' +
+              '<a class="item-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+                '<span class="num">' + item.no + '</span>' +
+                '<span class="item-main">' +
+                  '<span class="item-name">' + esc(item.name) + '</span>' +
+                  '<span class="item-sub">Link nomor ' + item.no + ' · Shopee</span>' +
+                '</span>' +
+                '<span class="go">Beli' + arrowSvg + '</span>' +
+              '</a>' +
+              '<button type="button" class="copy-btn" data-url="' + esc(item.url) + '" data-name="' + esc(item.name) + '" aria-label="Salin link ' + esc(item.name) + '" title="Salin link">' + copySvg + '</button>' +
+            '</div>';
+          });
+          html += '</div></section>';
+        });
+        catalogEl.innerHTML = html;
+        emptyEl.classList.toggle("show", shown === 0);
+        if (activeCat === "semua" && !query) {
+          resultLine.textContent = "";
+        } else {
+          resultLine.textContent = "Menampilkan " + shown + " dari " + total + " produk";
+        }
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+      }
+
+      function copyText(text, btn) {
+        function done() {
+          showToast("Link tersalin 📋 Tinggal tempel di mana aja");
+          if (btn) {
+            var old = btn.innerHTML;
+            btn.innerHTML = checkSvg;
+            btn.classList.add("copied");
+            setTimeout(function () { btn.innerHTML = old; btn.classList.remove("copied"); }, 1600);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { showToast("Gagal menyalin — tahan link produknya ya"); }
+          document.body.removeChild(ta);
+        }
+      }
+
+      chipsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest(".chip");
+        if (!btn) return;
+        activeCat = btn.getAttribute("data-cat");
+        renderChips();
+        render();
+      });
+
+      searchEl.addEventListener("input", function () {
+        query = searchEl.value.trim().toLowerCase();
+        clearEl.classList.toggle("show", query.length > 0);
+        render();
+      });
+
+      clearEl.addEventListener("click", function () {
+        searchEl.value = "";
+        query = "";
+        clearEl.classList.remove("show");
+        render();
+        searchEl.focus();
+      });
+
+      document.getElementById("resetFilter").addEventListener("click", function () {
+        activeCat = "semua";
+        query = "";
+        searchEl.value = "";
+        clearEl.classList.remove("show");
+        renderChips();
+        render();
+      });
+
+      catalogEl.addEventListener("click", function (e) {
+        var btn = e.target.closest(".copy-btn");
+        if (!btn) return;
+        copyText(btn.getAttribute("data-url"), btn);
+      });
+
+      renderChips();
+      render();
+    </script>
+  </body>
+</html>
